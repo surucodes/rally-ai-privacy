@@ -5,7 +5,7 @@ title: Privacy Policy
 
 # Rally AI — Privacy Policy
 
-**Effective date:** 26 November 2026
+**Effective date:** 1 December 2026
 
 Rally AI is a browser extension for people who use the Claude (claude.ai), ChatGPT (chatgpt.com) and Gemini (gemini.google.com) websites. It shows your usage limits for each one, helps you move between their tabs, and keeps a library of chats and prompts you choose to save.
 
@@ -37,8 +37,8 @@ Conversation content is not permanently stored by the extension, except for the 
 ### 1.2a Comparing answers (Compare and Send to all)
 
 - **Compare:** when you press Send in Compare and have agreed to it, the extension opens a new chat with each AI you picked, in background tabs, puts your prompt in and sends it once, then reads each answer as it finishes. If the provider restored a draft into that new chat, the draft is set aside, not sent.
-- **Send to all:** when you click it in Rally's bar above an AI's message box, the extension sends what you typed there, in that tab, and opens new chats for the other AIs as above.
-- **What is kept:** your prompt and the answers (their text, the addresses of their images, snapshots of their diagrams, and the code of Claude's interactive visuals) are kept word for word in `chrome.storage.session`. They're removed when you close the Compare page or dismiss the comparison, when newer comparisons replace it (three are kept), or after six hours at most. They never enter permanent storage, logs, diagnostics or debug exports.
+- **Send to all:** when you click it in Rally's bar above an AI's message box, the extension sends what you typed there, in that tab, and opens new chats for the other AIs as above. The files you attached in that message box go too, attached in the new ChatGPT and Claude chats before the prompt (Gemini's new chat gets the text only, because it takes files only from a click in its own tab). To do this, the extension keeps its own copy of each file as you pick, drop or paste it into the message box, in that page's memory only. On your click it passes them to the new chats, which receive them once. They wait in the extension's background memory for ten minutes at most, and are never saved to storage.
+- **What is kept:** your prompt and the answers (their text, the addresses of their images, snapshots of their diagrams, and the code of Claude's interactive visuals) are kept word for word in `chrome.storage.session`, with how many files went with the prompt (a number, never the files). They're removed when you close the Compare page or dismiss the comparison, when newer comparisons replace it (three are kept), or after six hours at most. They never enter permanent storage, logs, diagnostics or debug exports.
 - **Images:** the Compare page shows an answer's images from the addresses the provider's own page shows them at, so your browser downloads them from that provider's image servers. Only the address is stored, never the image.
 - **Claude's interactive visuals:** these run on the Compare page inside an isolated page that has no access to the extension, your accounts or your other data. To draw, a visual may load open-source libraries from `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`, `unpkg.com` and `esm.sh`. Those hosts see your IP address and which library was requested, as with any website that loads them. Nothing from your chats is sent to them.
 - Stop, or closing the Compare page, sends nothing more. The prompts that were sent go to each provider under its own terms.
